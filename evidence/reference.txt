@@ -1,0 +1,1 @@
+PASS seed 20261229, 12 fixtures, 540 seeded jobs, 1104 circles, 263 changed or excluded by position limit, 335 jobs without a passing circle, 9 corruptions caught.

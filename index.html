@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>PitchDial</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<header><div class="wrap bar"><strong>
+<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="#17324b"/><circle cx="20" cy="20" r="12" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2.6 3.68"/><path d="M17 23L26 7L23 23Z" fill="#f9ae56"/><circle cx="20" cy="21" r="4" fill="white"/></svg>
+PitchDial</strong><button id="help" data-t="Guide|使用指南"></button><button id="lang">简体中文</button></div></header>
+<main class="wrap">
+<div class="intro bar"><div><div class="cap" id="tag"></div><h1 data-t="Dividing head planner|分度头划线规划"></h1></div>
+<button id="reset" data-t="47-mark example|47 等分样例" disabled></button><button class="primary" id="edit" data-t="Edit setup|编辑参数" disabled></button></div>
+<p id="error" role="alert"></p>
+<div id="work" hidden>
+<div class="bar summary"><b id="state"></b><span id="job"></span><span id="ideal"></span></div>
+<div id="active">
+<section class="panel bench">
+<div class="blue">
+<div class="bar"><b id="circle"></b><span id="start"></span></div>
+<svg id="dial" role="img" viewBox="-170 -170 340 340"></svg>
+<div class="legend"><span data-t="● From|● 起孔"></span><span data-t="◆ To|◆ 目标孔"></span><span data-t="× Excluded|× 排除孔"></span></div>
+</div>
+<div class="steps">
+<div class="bar"><h2 id="step"></h2><b class="pill" id="action"></b></div>
+<div id="live" role="status">
+<div class="readout"><div><strong id="turns"></strong><span data-t="Whole turns|整圈"></span></div><b>+</b><div><strong id="spaces"></strong><span data-t="Extra spaces|额外孔距"></span></div></div>
+<div id="landing"></div>
+</div>
+<p id="hint"></p>
+<div class="bar nav"><button id="back" data-t="← Previous|← 上一步"></button><button id="serve" class="primary" data-t="Next move →|下一步 →"></button></div>
+<label class="cap" for="move" data-t="Move through one revolution|查看整周步骤"></label>
+<input type="range" id="move" min="1" value="1">
+<div class="metrics">
+<div><span data-t="Peak pitch|最大间距误差"></span><b id="pitch"></b><small id="pcap"></small></div>
+<div><span data-t="Peak position|最大位置误差"></span><b id="position"></b><small id="qcap"></small></div>
+</div>
+</div>
+</section>
+<section class="panel plot"><div class="bar"><h2 data-t="Position error|位置误差"></h2><b id="signed"></b></div>
+<svg id="chart" viewBox="0 0 1000 94" preserveAspectRatio="none" aria-hidden="true"></svg>
+<p data-t="Each bar is a landing. Above zero is ahead of target. Use the slider to inspect any step.|每柱代表一个落点。零线上方表示超前。拖动滑块可查看每一步。"></p>
+</section>
+</div>
+<div id="empty" class="panel" hidden></div>
+<section class="panel">
+<div class="bar"><h2 data-t="Circle comparison|孔圈对比"></h2><span class="muted" data-t="Peak errors in arcseconds|峰值误差，单位为角秒"></span></div>
+<p id="limits"></p>
+<div class="scroll" tabindex="0" role="region" aria-labelledby="comparison"><table>
+<caption id="comparison" data-t="One fixed circle per plan · Scroll for all columns|每个方案只用一个固定孔圈 · 可横向滚动查看全部列"></caption>
+<thead><tr><th data-t="Holes|孔数"></th><th data-t="Excluded|排除孔"></th><th data-t="Free pitch / position|无位置约束的间距 / 位置"></th><th data-t="Capped pitch / position|限位后的间距 / 位置"></th><th data-t="Result|结果"></th></tr></thead>
+<tbody id="results"></tbody></table></div>
+<p data-t="Free minimises peak pitch error first. Capped enforces the position limit before minimising pitch error. Both limits must pass. Displayed values are rounded.|无位置约束时先最小化间距误差峰值。限位后先满足位置上限，再最小化间距误差峰值。两项均需通过。显示值经过舍入。"></p>
+</section>
+<section class="panel">
+<div class="bar"><h2 data-t="Crank sheet|分度步骤表"></h2>
+<button id="input" data-t="Input JSON|输入 JSON"></button><button id="report" data-t="Report JSON|报告 JSON"></button><button class="primary" id="csv" data-t="Download CSV|下载 CSV"></button></div>
+<p id="instructions"></p>
+<div id="schedule" class="scroll" tabindex="0" role="region" aria-labelledby="caption"><table>
+<caption id="caption" data-t="Hole numbers start at 0. Errors are signed arcseconds. Scroll for all columns.|孔号从 0 开始。误差单位为角秒，带符号。可横向滚动查看全部列。"></caption>
+<thead><tr><th data-t="Step|步"></th><th data-t="From|起孔"></th><th data-t="Turns|整圈"></th><th data-t="Spaces|孔距"></th><th data-t="To|落孔"></th><th data-t="Pitch|间距误差"></th><th data-t="Position|位置误差"></th></tr></thead>
+<tbody id="rows"></tbody></table></div>
+</section>
+</div>
+<footer><span data-t="Ideal geometry only. No allowance for backlash, wear or setup error. Check your equipment separately.|只计算理想几何误差，未计回差、磨损和安装误差。另行检查设备。"></span> · <a href="./LICENSE" data-t="MIT licence|MIT 许可"></a></footer>
+</main>
+<dialog id="guide" aria-labelledby="guideTitle">
+<h2 id="guideTitle" data-t="Reading a sheet|阅读步骤表"></h2>
+<p data-t="For decorative circular layouts. Use one stationary circle and a freely chosen start. Label holes from 0 in the positive crank direction, shown clockwise. Excluded holes can be passed but never used as stops.|用于装饰性圆周划线。固定一个孔圈，自选起点。沿手柄正方向从 0 编号，图中按顺时针表示。排除孔允许经过，不可落位。"></p>
+<p data-t="Mark the start once. Each row moves forward by whole crank turns plus extra spaces. Count intervals, excluding the starting hole. The arc shows only the extra spaces. The final row returns to the start without adding a mark.|起点划线一次。每行正向走整圈加额外孔距，从起孔之后开始数间隔。弧线只显示额外孔距。末行只回到起点，不重复划线。"></p>
+<p data-t="Pitch error measures one interval against 360° divided by the number of marks. Position error measures total angle from the chosen start against the ideal mark. Set both limits to zero for exact indexing. One degree is 3600 arcseconds.|间距误差为单步与理想等分角之差。位置误差为从起点累计的角度与理想落点之差。两项上限设为 0 可要求精确分度。1 度等于 3600 角秒。"></p>
+<p data-t="Try the example with a position limit of 900 instead of 750. Watch which circle wins. Calculations stay on this device. Refresh resets the example.|将样例位置上限从 750 改为 900，观察最佳孔圈的变化。计算仅在本机进行，刷新会恢复样例。"></p>
+<button id="close" data-t="Close|关闭"></button></dialog>
+<dialog id="editor" aria-labelledby="title">
+<h2 id="title" data-t="Edit setup|编辑参数"></h2>
+<form id="form" novalidate>
+<div class="pair">
+<label><span data-t="Crank ratio (1–100)|传动比 (1–100)"></span><input id="ratio" inputmode="numeric" maxlength="7"></label>
+<label><span data-t="Marks (2–120)|等分数 (2–120)"></span><input id="marks" inputmode="numeric" maxlength="7"></label>
+<label><span data-t="Pitch limit (″)|间距上限 (″)"></span><input id="p" inputmode="numeric" maxlength="7"></label>
+<label><span data-t="Position limit (″)|位置上限 (″)"></span><input id="q" inputmode="numeric" maxlength="7"></label>
+</div>
+<p data-t="Use whole numbers. Ratio 40 means 40 crank turns per spindle revolution. Limits in arcseconds, 0–1296000.|均用整数。传动比 40 表示手柄转 40 圈对应主轴一周。上限为 0 至 1296000 角秒。"></p>
+<label><span data-t="Circles and excluded holes|孔圈与排除孔"></span><textarea id="rings" rows="5" maxlength="240" spellcheck="false"></textarea></label>
+<p data-t="One size per line, 2–60 holes, up to six sizes in ascending order. Example 49:5,13 excludes holes 5 and 13. List up to five exclusions in increasing order from 0, leaving a usable hole.|每行一个孔数，2 至 60 孔，最多六行，升序排列。例如 49:5,13 排除第 5 和 13 号孔。孔号从 0 开始，最多排除五孔，升序填写，至少留一孔可用。"></p>
+<p role="alert" id="invalid"></p>
+<div class="bar"><button id="cancel" type="button" data-t="Cancel|取消"></button><button id="apply" class="primary" data-t="Calculate|计算"></button></div>
+</form></dialog>
+</body></html>

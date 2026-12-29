@@ -1,0 +1,1 @@
+PASS seed 479, 122 jobs, 231 optimal peak pairs and starts, 27 refusals
