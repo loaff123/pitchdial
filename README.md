@@ -1,6 +1,6 @@
 # PitchDial
 
-[简体中文](#简体中文)
+[Open PitchDial](https://loaff123.github.io/pitchdial/) · [简体中文](#简体中文)
 
 On a 40:1 dividing head with a 49-hole circle, a 47-mark rosette needs 1,960 crank spaces. Repeating 42 spaces gives 1,974. PitchDial finds a forward sequence that closes exactly and checks how far each interval and each mark can stray from equal spacing.
 
