@@ -1,0 +1,11 @@
+{
+  "ratio": 40,
+  "marks": 47,
+  "rings": [
+    {"holes": 33, "skip": []},
+    {"holes": 43, "skip": [3, 4]},
+    {"holes": 49, "skip": [5, 13, 14, 20]}
+  ],
+  "pitchLimit": 900,
+  "positionLimit": 750
+}
